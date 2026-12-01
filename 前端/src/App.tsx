@@ -95,7 +95,7 @@ function Workspace({ account, checking, onAccount, toast }: WorkspaceProps) {
   const [loggingOut, setLoggingOut] = useState(false)
   const main = useRef<HTMLElement>(null)
   const plans = usePlans(!!account)
-  const dragging = useMaterialDrop(!!account && screen !== 'auth' && !preview && !loggingOut, (drop) => {
+  const dragging = useMaterialDrop(!!account && screen !== 'auth' && !preview && !loggingOut && !editor?.batch, (drop) => {
     if (!editor && drop.kind === 'invalid') {
       toast(drop.message, true)
       return
@@ -318,10 +318,7 @@ function Workspace({ account, checking, onAccount, toast }: WorkspaceProps) {
           files={editor.batch}
           toast={toast}
           onClose={() => setEditor(null)}
-          onDone={() => {
-            setRevision((value) => value + 1)
-            setEditor(null)
-          }}
+          onSaved={() => setRevision((value) => value + 1)}
         />
       )}
       {preview && <TextDialog preview={preview} close={() => setPreview(null)} toast={toast} />}
